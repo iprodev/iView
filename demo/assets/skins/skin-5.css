@@ -1,0 +1,116 @@
+/* iView skin 5: banner ads (728×90 leaderboard and 300×600 half page) */
+
+#iview,
+#iview2 {
+	display: block;
+	margin: 40px auto;
+	padding: 5px;
+	overflow: hidden;
+	background: #000;
+	box-shadow: 0 38px 30px -18px rgba(0, 0, 0, 0.5);
+}
+
+#iview {
+	max-width: 738px;
+}
+
+#iview2 {
+	max-width: 310px;
+}
+
+.iview div.iview-directionNav {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	z-index: 9;
+	width: 100%;
+	margin-top: -13px;
+}
+
+.iview div.iview-directionNav a {
+	display: block;
+	position: absolute;
+	top: 0;
+	width: 27px;
+	height: 27px;
+	overflow: hidden;
+	background-image: url(../img/bg_direction_nav_white.png);
+	text-indent: -9999px;
+	cursor: pointer;
+	transition: left 0.3s ease-in-out, right 0.3s ease-in-out;
+}
+
+.iview div.iview-directionNav a.iview-nextNav {
+	right: -27px;
+	background-position: 27px 0;
+}
+
+.iview div.iview-directionNav a.iview-prevNav {
+	left: -27px;
+	background-position: 0 0;
+}
+
+.iview.iview-hover div.iview-directionNav a.iview-nextNav,
+.iview:focus-within div.iview-directionNav a.iview-nextNav {
+	right: 20px;
+}
+
+.iview.iview-hover div.iview-directionNav a.iview-prevNav,
+.iview:focus-within div.iview-directionNav a.iview-prevNav {
+	left: 20px;
+}
+
+#iview2 .iview-controlNav {
+	position: absolute;
+	width: max-content;
+	bottom: 30px;
+	left: 50%;
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+
+#iview2 .iview-controlNav a {
+	text-indent: -9999px;
+}
+
+#iview2 .iview-controlNav a.iview-control {
+	float: left;
+	width: 11px;
+	height: 11px;
+	margin-right: 7px;
+	padding: 0;
+	overflow: hidden;
+	background: url('../img/bullets_2.png') no-repeat 0 0;
+	line-height: 0;
+}
+
+#iview2 .iview-controlNav a.iview-control.active {
+	background-position: 0 -11px;
+}
+
+.iview-caption {
+	padding: 10px 15px;
+	border-radius: 3px;
+	background: url('../img/caption-bg.png');
+	color: #fff;
+	font-family: Verdana, Tahoma, sans-serif;
+	font-size: 12px;
+	text-shadow: #000 1px 1px 0;
+}
+
+.iview-preloader {
+	width: 150px;
+	border: #666 1px solid;
+}
+
+.iview-preloader div {
+	background: #666;
+}
+
+.iview-timer {
+	border-radius: 10px;
+}
+
+.iview-timer .iview-timer-bar {
+	border-radius: 10px;
+}

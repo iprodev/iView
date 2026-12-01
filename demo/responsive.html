@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · Responsive</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-4.css">
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li><a href="index.html">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li class="active"><a href="responsive.html" aria-current="page">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>Responsive</h2>
+			<p>Resize the window or turn your phone: the slider, its captions and the bar timer scale with the container. Captions are positioned in the 900&times;400 design size.</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview-thumbnail="assets/photos/photo11_thumb.jpg" data-iview-image="assets/photos/photo11.jpg">
+				<div class="iview-caption caption1" data-x="100" data-y="300" data-transition="expandDown">FINE TUNED, SLEEK &amp; SMOOTH, THIS SLIDER WILL IMPRESS YOUR VISITORS</div>
+			</div>
+			<div data-iview-thumbnail="assets/photos/photo12_thumb.jpg" data-iview-image="assets/photos/photo12.jpg" data-iview-transition="block-drop-random" data-iview-pausetime="2000">
+				<div class="iview-caption caption2" data-x="50" data-y="320" data-transition="expandRight">SUPPORTS ANIMATED CAPTIONS, VIDEO &amp; IFRAME, SINGLE PAGE MULTI-USE</div>
+			</div>
+			<div data-iview-thumbnail="assets/photos/photo13_thumb.jpg" data-iview-image="assets/photos/photo13.jpg">
+				<div class="iview-caption caption3" data-x="350" data-y="300" data-transition="expandLeft">GORGEOUS ANIMATED TIMERS WITH HIGHLY CUSTOMIZABLE OPTIONS</div>
+			</div>
+			<div data-iview-thumbnail="assets/photos/photo14_thumb.jpg" data-iview-image="assets/photos/photo14.jpg"></div>
+		</div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		new IView('#iview', {
+			width: 900,
+			height: 400,
+			pauseTime: 7000,
+			pauseOnHover: true,
+			directionNavHoverOpacity: 0,
+			controlNav: true,
+			controlNavTooltip: false,
+			timer: 'Bar',
+			timerDiameter: '50%',
+			timerPadding: 0,
+			timerStroke: 7,
+			timerBarStroke: 0,
+			timerColor: '#FFF',
+			timerPosition: 'bottom-right'
+		});
+	</script>
+</body>
+</html>
