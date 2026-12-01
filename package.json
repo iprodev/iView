@@ -1,0 +1,84 @@
+{
+  "name": "@iprodev/iview",
+  "version": "3.0.0",
+  "description": "iView is an image and content slider with 34 transitions, animated captions, video slides, RTL support and a responsive layout. Dependency-free, with an optional jQuery adapter.",
+  "keywords": [
+    "slider",
+    "slideshow",
+    "carousel",
+    "image-slider",
+    "gallery",
+    "banner-rotator",
+    "captions",
+    "rtl",
+    "jquery-plugin",
+    "vanilla-js"
+  ],
+  "homepage": "https://github.com/iprodev/iview#readme",
+  "bugs": {
+    "url": "https://github.com/iprodev/iview/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iprodev/iview.git"
+  },
+  "license": "MIT",
+  "author": "Hemin Chawroka Yekshava <hemn@iprodev.com> (https://iprodev.com/)",
+  "type": "module",
+  "main": "./dist/iview.cjs",
+  "module": "./dist/iview.esm.js",
+  "browser": "./dist/iview.min.js",
+  "unpkg": "./dist/iview.min.js",
+  "jsdelivr": "./dist/iview.min.js",
+  "types": "./dist/iview.d.ts",
+  "style": "./dist/iview.css",
+  "exports": {
+    ".": {
+      "types": "./dist/iview.d.ts",
+      "import": "./dist/iview.esm.js",
+      "require": "./dist/iview.cjs"
+    },
+    "./jquery": {
+      "types": "./dist/iview.d.ts",
+      "import": "./dist/jquery.iview.esm.js",
+      "require": "./dist/jquery.iview.cjs"
+    },
+    "./css": "./dist/iview.css",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "./dist/jquery.iview.*",
+    "./src/jquery.js"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm test && npm run build"
+  },
+  "peerDependencies": {
+    "jquery": ">=1.9"
+  },
+  "peerDependenciesMeta": {
+    "jquery": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jquery": "^4.1.0",
+    "jquery3": "npm:jquery@^3.7.1",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  }
+}
