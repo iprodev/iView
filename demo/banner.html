@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · Banner</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-5.css">
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li><a href="index.html">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li class="active"><a href="banner.html" aria-current="page">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>Banner rotator</h2>
+			<p>Standard ad sizes (728&times;90 and 300&times;600). Each banner is a link: set <code>data-iview-link</code> on a slide (#1, #13).</p>
+		</div>
+
+		<div id="iview" class="iview">
+			<div data-iview-image="assets/photos/728x90_1.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub"></div>
+			<div data-iview-image="assets/photos/728x90_2.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub"></div>
+			<div data-iview-image="assets/photos/728x90_3.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub"></div>
+		</div>
+
+		<div id="iview2" class="iview">
+			<div data-iview-image="assets/photos/300x600_1.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub"></div>
+			<div data-iview-image="assets/photos/300x600_2.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub"></div>
+			<div data-iview-image="assets/photos/300x600_3.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub"></div>
+		</div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		new IView('#iview', {
+			width: 728,
+			height: 90,
+			strips: 20,
+			blockCols: 20,
+			blockRows: 3,
+			pauseTime: 7000,
+			pauseOnHover: true,
+			directionNavHoverOpacity: 0,
+			timer: 'Bar',
+			timerDiameter: 120,
+			timerPadding: 3,
+			timerStroke: 4,
+			timerBarStroke: 0,
+			timerColor: '#0F0',
+			timerPosition: 'bottom-right'
+		});
+
+		new IView('#iview2', {
+			width: 300,
+			height: 600,
+			pauseTime: 5000,
+			pauseOnHover: true,
+			directionNavHoverOpacity: 0,
+			controlNav: true,
+			controlNavNextPrev: false,
+			controlNavTooltip: false,
+			timer: '360Bar',
+			timerDiameter: 30,
+			timerPadding: 3,
+			timerStroke: 4,
+			timerColor: '#0F0',
+			timerPosition: 'top-right'
+		});
+	</script>
+</body>
+</html>

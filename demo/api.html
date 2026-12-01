@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · API</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-3.css">
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li><a href="index.html">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li class="active"><a href="api.html" aria-current="page">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>JavaScript API</h2>
+			<p>Thumbnail navigation, a bar timer, and the slider driven from buttons through <code>slider.pause()</code>, <code>slider.goTo(2)</code> and friends. Events are logged below.</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview-thumbnail="assets/photos/photo11_thumb.jpg" data-iview-image="assets/photos/photo11.jpg">
+				<div class="iview-caption caption1" data-x="100" data-y="300" data-transition="expandDown">FINE TUNED, SLEEK &amp; SMOOTH, THIS SLIDER WILL IMPRESS YOUR VISITORS</div>
+			</div>
+			<div data-iview-thumbnail="assets/photos/photo12_thumb.jpg" data-iview-image="assets/photos/photo12.jpg" data-iview-transition="block-drop-random" data-iview-pausetime="2000">
+				<div class="iview-caption caption2" data-x="50" data-y="320" data-transition="expandRight">SUPPORTS ANIMATED CAPTIONS, VIDEO &amp; IFRAME, SINGLE PAGE MULTI-USE</div>
+			</div>
+			<div data-iview-thumbnail="assets/photos/photo13_thumb.jpg" data-iview-image="assets/photos/photo13.jpg">
+				<div class="iview-caption caption3" data-x="350" data-y="300" data-transition="expandLeft">GORGEOUS ANIMATED TIMERS WITH HIGHLY CUSTOMIZABLE OPTIONS</div>
+			</div>
+			<div data-iview-thumbnail="assets/photos/photo14_thumb.jpg" data-iview-image="assets/photos/photo14.jpg"></div>
+		</div>
+
+		<div class="demo-api" role="group" aria-label="API">
+			<strong>API:</strong>
+			<button type="button" data-call="pause">Pause</button>
+			<button type="button" data-call="play">Play</button>
+			<button type="button" data-call="goTo" data-arg="2">Go to slide 3</button>
+			<button type="button" data-call="prev">Previous</button>
+			<button type="button" data-call="next">Next</button>
+			<button type="button" data-call="destroy">Destroy</button>
+			<button type="button" data-call="create">Create again</button>
+		</div>
+		<div class="demo-log" id="log" aria-live="polite"></div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		var options = {
+			width: 900,
+			height: 400,
+			pauseTime: 7000,
+			pauseOnHover: true,
+			directionNav: false,
+			controlNav: true,
+			controlNavNextPrev: false,
+			controlNavThumbs: true,
+			timer: 'Bar',
+			timerDiameter: 120,
+			timerPadding: 3,
+			timerStroke: 4,
+			timerBarStroke: 0,
+			timerColor: '#0F0',
+			timerPosition: 'bottom-right',
+			timerX: 15,
+			timerY: 60
+		};
+		var slider = new IView('#iview', options);
+		var log = document.getElementById('log');
+
+		['load', 'beforechange', 'afterchange', 'lastslide', 'end', 'play', 'pause', 'destroy'].forEach(function (name) {
+			document.getElementById('iview').addEventListener('iview:' + name, function (e) {
+				log.textContent = 'iview:' + name + '  index=' + e.detail.index + '  previous=' + e.detail.previous;
+			});
+		});
+
+		document.querySelector('.demo-api').addEventListener('click', function (e) {
+			var btn = e.target.closest('button');
+			if (!btn) return;
+			var call = btn.getAttribute('data-call');
+			if (call === 'create') {
+				slider = new IView('#iview', options);
+			} else if (call === 'goTo') {
+				slider.goTo(Number(btn.getAttribute('data-arg')));
+			} else {
+				slider[call]();
+			}
+		});
+	</script>
+</body>
+</html>

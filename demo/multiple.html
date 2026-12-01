@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · Multiple</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-2.css">
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li><a href="index.html">Regular</a></li>
+					<li class="active"><a href="multiple.html" aria-current="page">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>Multiple sliders</h2>
+			<p>Two independent sliders on one page, each with its own options, timer style and translated labels (German and Spanish). Click a slider first to use the arrow keys on it alone.</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview-image="assets/photos/photo6.jpg">
+				<div class="iview-caption caption1" data-x="300" data-y="300" data-transition="expandLeft">EASY TO CONFIGURE AND CUSTOMIZE + COMPLETE WITH A CUSTOM API</div>
+			</div>
+			<div data-iview-image="assets/photos/photo7.jpg">
+				<div class="iview-caption video-caption" data-x="50" data-y="50" data-transition="wipeUp"><iframe src="https://player.vimeo.com/video/11475955?byline=1&amp;portrait=0" width="500" height="281" title="Video" style="border:0;display:block" allowfullscreen loading="lazy"></iframe></div>
+				<div class="iview-caption caption4" data-x="600" data-y="140" data-transition="wipeRight">Video</div>
+				<div class="iview-caption caption5" data-x="740" data-y="145" data-transition="wipeLeft">Support</div>
+				<div class="iview-caption caption3" data-x="600" data-y="200" data-width="235" data-height="40" data-transition="wipeLeft">You can easily add <b>Vimeo</b> &amp; <b>YouTube videos</b> to your <b>slides</b> &amp; <b>captions</b></div>
+			</div>
+			<div data-iview-image="assets/photos/photo8.jpg">
+				<div class="iview-caption caption2" data-x="300" data-y="300" data-transition="wipeRight">OPTIONAL AUTO-HIDE CONTROLS + OPTIONAL ROLLOVER SLIDESHOW PAUSE</div>
+			</div>
+			<div data-iview-image="assets/photos/photo9.jpg">
+				<div class="iview-caption" data-x="100" data-y="300" data-transition="wipeLeft">A SMOOTH CROSS-BROWSER SLIDER FOR YOUR IMAGES &amp; VIDEOS</div>
+			</div>
+			<div data-iview-image="assets/photos/photo10.jpg">
+				<div class="iview-caption caption3" data-x="100" data-y="300" data-transition="wipeLeft">FEATURING ANIMATED CAPTIONS WITH MANY TRANSITION EFFECTS</div>
+			</div>
+		</div>
+
+		<div id="iview2">
+			<div data-iview-image="assets/photos/photo11.jpg">
+				<div class="iview-caption caption1" data-x="100" data-y="300" data-transition="fade">FINE TUNED, SLEEK &amp; SMOOTH, THIS SLIDER WILL IMPRESS YOUR VISITORS</div>
+			</div>
+			<div data-iview-image="assets/photos/photo12.jpg">
+				<div class="iview-caption caption2" data-x="50" data-y="320" data-transition="wipeRight">SUPPORTS ANIMATED CAPTIONS, VIDEO &amp; IFRAME, SINGLE PAGE MULTI-USE</div>
+			</div>
+			<div data-iview-image="assets/photos/photo13.jpg">
+				<div class="iview-caption caption3" data-x="350" data-y="300" data-transition="wipeLeft">GORGEOUS ANIMATED TIMERS WITH HIGHLY CUSTOMIZABLE OPTIONS</div>
+			</div>
+			<div data-iview-image="assets/photos/photo14.jpg"></div>
+		</div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		new IView('#iview', {
+			width: 900,
+			height: 400,
+			pauseTime: 7000,
+			pauseOnHover: true,
+			directionNavHoverOpacity: 0,
+			nextLabel: 'Nächste',
+			previousLabel: 'Vorherige',
+			playLabel: 'Abspielen',
+			pauseLabel: 'Pause',
+			slideLabel: 'Folie {n} von {total}',
+			timer: '360Bar',
+			timerPadding: 3,
+			timerColor: '#0F0'
+		});
+
+		new IView('#iview2', {
+			width: 900,
+			height: 400,
+			pauseTime: 7000,
+			pauseOnHover: true,
+			controlNav: true,
+			controlNavNextPrev: false,
+			controlNavTooltip: false,
+			nextLabel: 'Siguiente',
+			previousLabel: 'Anterior',
+			playLabel: 'Reproducir',
+			pauseLabel: 'Pausa',
+			slideLabel: 'Diapositiva {n} de {total}',
+			timer: '360Bar',
+			timerBg: '#EEE',
+			timerColor: '#000',
+			timerDiameter: 40,
+			timerPadding: 4,
+			timerStroke: 8,
+			timerPosition: 'bottom-right'
+		});
+	</script>
+</body>
+</html>

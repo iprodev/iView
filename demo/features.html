@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · New in v3</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-4.css">
+	<style>
+		#iview2 {
+			max-width: 910px;
+			margin: 20px auto 10px;
+			padding: 5px;
+			border-radius: 5px;
+			background: rgba(0, 0, 0, 0.7);
+		}
+		#iview2 div.iview-directionNav a {
+			top: 50%;
+			width: 27px;
+			height: 27px;
+			margin-top: -13px;
+			background-image: url(assets/img/bg_direction_nav.png);
+			text-indent: -9999px;
+		}
+		#iview2 a.iview-prevNav {
+			left: 15px;
+		}
+		#iview2 a.iview-nextNav {
+			right: 15px;
+			background-position: 27px 0;
+		}
+		.text-slide {
+			background: linear-gradient(135deg, #1d2b64, #0f6e8c);
+		}
+		.big {
+			font-size: 34px;
+			font-weight: bold;
+		}
+	</style>
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li><a href="index.html">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li class="active"><a href="features.html" aria-current="page">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>New in v3</h2>
+			<p>Whole-slide links, slides without an image, captions placed with percentages or centered, and the timer turned off.</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview-image="assets/photos/photo1.jpg" data-iview-link="https://github.com/iprodev/iview" data-iview-target="_blank" data-iview-alt="iView on GitHub">
+				<div class="iview-caption caption2" data-x="5%" data-y="10%" data-transition="wipeRight">This whole slide is a link</div>
+				<div class="iview-caption" data-x="5%" data-y="26%" data-transition="wipeLeft"><code>data-iview-link="https://..."</code></div>
+			</div>
+
+			<div class="text-slide" data-iview-transition="fade">
+				<div class="iview-caption big" data-transition="expandDown">No image? No problem.</div>
+				<div class="iview-caption caption2" data-y="62%" data-transition="wipeUp">Text-only slides fade in (#5)</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo3.jpg">
+				<div class="iview-caption caption3" data-transition="fade">Captions without <code>data-x</code> / <code>data-y</code> are centered</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo5.jpg" data-iview-transition="zigzag-grow-top">
+				<div class="iview-caption caption1" data-x="40%" data-y="80%" data-transition="wipeLeft">Respects “reduce motion” in your OS settings</div>
+			</div>
+		</div>
+
+		<div class="demo-intro">
+			<h2>No timer, no loop</h2>
+			<p><code>timer: 'none'</code> hides the timer (#4) and <code>loop: false</code> stops on the last slide and fires <code>onSlideShowEnd</code> (#19).</p>
+		</div>
+
+		<div id="iview2">
+			<div data-iview-image="assets/photos/photo11.jpg" data-iview-pausetime="2500"></div>
+			<div data-iview-image="assets/photos/photo12.jpg" data-iview-pausetime="2500"></div>
+			<div data-iview-image="assets/photos/photo13.jpg" data-iview-pausetime="2500"></div>
+		</div>
+		<div class="demo-log" id="log" aria-live="polite"></div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		new IView('#iview', {
+			width: 900,
+			height: 500,
+			pauseTime: 6000,
+			controlNav: true,
+			timer: '360Bar'
+		});
+
+		var log = document.getElementById('log');
+		new IView('#iview2', {
+			width: 900,
+			height: 400,
+			fx: 'slide-in-right',
+			timer: 'none',
+			loop: false,
+			directionNavHoverOpacity: 1,
+			onAfterChange: function (d) {
+				log.textContent = 'Slide ' + (d.index + 1) + ' of ' + d.total;
+			},
+			onSlideShowEnd: function () {
+				log.textContent = 'onSlideShowEnd: the slideshow has finished.';
+			}
+		});
+	</script>
+</body>
+</html>

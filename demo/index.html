@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · Regular</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-1.css">
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li class="active"><a href="index.html" aria-current="page">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>Regular</h2>
+			<p>Bullets with a thumbnail tooltip, per-slide transitions and pause times, and a video slide (click it to open the player).</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview-image="assets/photos/photo1.jpg" data-iview-transition="strip-top-fade,strip-right-fade">
+				<div class="iview-caption caption1" data-x="80" data-y="200">iView<sup>&trade;</sup></div>
+				<div class="iview-caption" data-x="80" data-y="275" data-transition="wipeRight">The image &amp; content slider. No dependencies, jQuery optional.</div>
+				<div class="iview-caption" data-x="254" data-y="320" data-transition="wipeLeft"><i>Presented by <b>Hemn Chawroka</b></i></div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo2.jpg" data-iview-transition="zigzag-drop-top,zigzag-drop-bottom" data-iview-pausetime="3000">
+				<div class="iview-caption caption5" data-x="60" data-y="280" data-transition="wipeDown">Captions can be positioned and resized freely</div>
+				<div class="iview-caption caption6" data-x="300" data-y="350" data-transition="wipeUp"><a href="#">Example URL-link</a></div>
+			</div>
+
+			<div data-iview-image="assets/photos/video.jpg" data-iview-type="video" data-iview-transition="strip-right-fade,strip-left-fade">
+				<iframe src="https://player.vimeo.com/video/11475955?byline=1&amp;portrait=0" title="Video" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+				<div class="iview-caption caption2" data-x="450" data-y="340" data-transition="wipeRight">Video</div>
+				<div class="iview-caption caption3" data-x="600" data-y="345" data-transition="wipeLeft">Support</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo3.jpg">
+				<div class="iview-caption caption4" data-x="50" data-y="80" data-width="312" data-transition="fade">Some of iView's options:</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="135" data-transition="wipeLeft" data-easing="easeInOutElastic">Touch swipe on phones and tablets</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="172" data-transition="wipeLeft" data-easing="easeInOutElastic">Responsive: scales to any width</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="209" data-transition="wipeLeft" data-easing="easeInOutElastic">34 customizable transition effects</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="246" data-transition="wipeLeft" data-easing="easeInOutElastic">Freely positionable and stylable captions</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="283" data-transition="wipeLeft" data-easing="easeInOutElastic">Right-to-left and keyboard support</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo4.jpg">
+				<div class="iview-caption caption7" data-x="0" data-y="0" data-width="180" data-height="480" data-transition="wipeRight"><h3>The Responsive Caption</h3>This is the product that you <b><i>all have been waiting for</i></b>!<br><br>Customize this slider with just a little HTML and CSS to your very needs. Give each slide some captions to carry your message.<br><br>It works in every modern browser, on iOS and on Android.</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo5.jpg">
+				<div class="iview-caption caption5" data-x="60" data-y="150" data-transition="wipeLeft">What are you waiting for?</div>
+				<div class="iview-caption caption6" data-x="160" data-y="230" data-transition="wipeRight">Get it now!</div>
+			</div>
+		</div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		new IView('#iview', {
+			width: 900,
+			height: 500,
+			pauseTime: 7000,
+			directionNav: false,
+			controlNav: true,
+			tooltipY: -15
+		});
+	</script>
+</body>
+</html>
