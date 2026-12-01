@@ -20,7 +20,9 @@ iView is an image and content slider with 34 transition effects, animated captio
 
 ## Demos
 
-Open the pages in [`demo/`](demo) from a local web server, for example `npx serve .` and then <http://localhost:3000/demo/>.
+**Live: <https://iprodev.github.io/iView/demo/>**
+
+To run them locally, serve the repository, for example with `npx serve .`, and open <http://localhost:3000/demo/>. The live demos are published to the `gh-pages` branch by the Pages workflow on every push to `master`.
 
 | Page | Shows |
 | --- | --- |
