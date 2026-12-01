@@ -1,0 +1,79 @@
+/* iView skin 3: thumbnail bar under the slider */
+
+#iview {
+	display: block;
+	max-width: 910px;
+	margin: 40px auto;
+	padding: 5px;
+	border-radius: 5px;
+	background: rgba(0, 0, 0, 0.7);
+	box-shadow: 0 38px 30px -18px rgba(0, 0, 0, 0.5);
+}
+
+#iview .iviewSlider {
+	border-radius: 4px 4px 0 0;
+}
+
+/* The control nav sits in the normal flow, below the stage. */
+#iview .iview-controlNav {
+	position: static;
+	min-height: 45px;
+	overflow-x: auto;
+	border-radius: 0 0 4px 4px;
+	background: url('../img/navigation-bg.png');
+	text-align: center;
+	white-space: nowrap;
+	opacity: 1;
+}
+
+.iview-controlNav .iview-items {
+	display: block;
+	padding: 0 20px;
+}
+
+.iview-controlNav a img {
+	height: 30px;
+	margin: 7px 7px 0 0;
+	border: #000 1px solid;
+	border-radius: 2px;
+	vertical-align: top;
+}
+
+.iview-controlNav a.active img {
+	border-color: #999;
+}
+
+.iview-caption {
+	padding: 10px 15px;
+	border-radius: 3px;
+	background: url('../img/caption-bg.png');
+	color: #fff;
+	font-family: Verdana, Tahoma, sans-serif;
+	font-size: 12px;
+	text-shadow: #000 1px 1px 0;
+}
+
+.iview-caption.caption1 {
+	text-shadow: none;
+}
+
+.iview-caption.caption2 {
+	background: #fff;
+	color: #000;
+	text-shadow: none;
+}
+
+.iview-caption.caption3 {
+	background: #c4302b;
+	box-shadow: rgba(0, 0, 0, 0.7) 10px 10px 15px 0;
+	text-shadow: none;
+}
+
+.iview-preloader {
+	width: 150px;
+	border: #666 1px solid;
+}
+
+.iview-preloader div {
+	background: #666;
+}

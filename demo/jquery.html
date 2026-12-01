@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · jQuery</title>
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-2.css">
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="Demos">
+				<ul>
+					<li><a href="index.html">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li><a href="rtl.html">RTL</a></li>
+					<li class="active"><a href="jquery.html" aria-current="page">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>jQuery adapter</h2>
+			<p>v2 code, unchanged, on <span id="jq-version">jQuery</span>: <code>data-iview:image</code> attributes, <code>$('#iview').iView({...})</code> and <code>$('#iview').trigger('iView:pause')</code> (#22).</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview:image="assets/photos/photo6.jpg">
+				<div class="iview-caption caption1" data-x="300" data-y="300" data-transition="expandLeft">EASY TO CONFIGURE AND CUSTOMIZE + COMPLETE WITH A CUSTOM API</div>
+			</div>
+			<div data-iview:image="assets/photos/photo8.jpg" data-iview:transition="block-expand">
+				<div class="iview-caption caption2" data-x="300" data-y="300" data-transition="wipeRight">OPTIONAL AUTO-HIDE CONTROLS + OPTIONAL ROLLOVER SLIDESHOW PAUSE</div>
+			</div>
+			<div data-iview:image="assets/photos/photo9.jpg" data-iview:transition="strip-up-down">
+				<div class="iview-caption" data-x="100" data-y="300" data-transition="wipeLeft">A SMOOTH CROSS-BROWSER SLIDER FOR YOUR IMAGES &amp; VIDEOS</div>
+			</div>
+			<div data-iview:image="assets/photos/photo10.jpg" data-iview:transition="zigzag-drop-bottom">
+				<div class="iview-caption caption3" data-x="100" data-y="300" data-transition="wipeLeft">FEATURING ANIMATED CAPTIONS WITH MANY TRANSITION EFFECTS</div>
+			</div>
+		</div>
+
+		<div class="demo-api" role="group" aria-label="API">
+			<strong>v2 API:</strong>
+			<button type="button" data-event="iView:pause">Pause</button>
+			<button type="button" data-event="iView:play">Play</button>
+			<button type="button" data-event="iView:goSlide" data-arg="2">Go to slide 3</button>
+			<button type="button" data-event="iView:previous">Previous</button>
+			<button type="button" data-event="iView:next">Next</button>
+		</div>
+		<div class="demo-log" id="log" aria-live="polite"></div>
+	</main>
+
+	<div class="copy">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="vendor/jquery.min.js"></script>
+	<script src="../dist/jquery.iview.min.js"></script>
+	<script>
+		var recent = [];
+		function say(message) {
+			recent = recent.concat(message).slice(-2);
+			$('#log').text(recent.join('  →  '));
+		}
+
+		$(document).ready(function () {
+			$('#jq-version').text('jQuery ' + $.fn.jquery);
+
+			$('#iview').iView({
+				width: 900,
+				height: 400,
+				pauseTime: 7000,
+				pauseOnHover: true,
+				timer: '360Bar',
+				timerPadding: 3,
+				timerColor: '#0F0',
+				onAfterChange: function () {
+					say('onAfterChange: slide ' + (this.index + 1));
+				},
+				onSlideshowEnd: function () {
+					say('onSlideshowEnd: all slides have been shown');
+				}
+			});
+
+			$('.demo-api').on('click', 'button', function () {
+				var arg = $(this).data('arg');
+				$('#iview').trigger($(this).data('event'), arg === undefined ? [] : [arg]);
+			});
+		});
+	</script>
+</body>
+</html>

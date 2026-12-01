@@ -1,0 +1,188 @@
+/* iView skin 1: bullets with a thumbnail tooltip */
+
+#iview {
+	display: block;
+	max-width: 910px;
+	margin: 40px auto;
+	padding: 5px;
+	border-radius: 5px;
+	background: rgba(0, 0, 0, 0.7);
+	box-shadow: 0 38px 30px -18px rgba(0, 0, 0, 0.5);
+}
+
+#iview .iviewSlider {
+	border-radius: 4px;
+}
+
+.iview-controlNav {
+	position: absolute;
+	width: max-content;
+	bottom: 30px;
+	left: 50%;
+	height: 44px;
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+
+.iview-controlNav a {
+	text-indent: -9999px;
+}
+
+.iview-controlNav a.iview-controlPrevNav {
+	float: left;
+	width: 50px;
+	height: 44px;
+	background: url('../img/slider-controls.png') no-repeat;
+}
+
+.iview-controlNav a.iview-controlNextNav {
+	float: left;
+	width: 50px;
+	height: 44px;
+	background: url('../img/slider-controls.png') no-repeat -50px 0;
+}
+
+.iview-controlNav div.iview-items {
+	float: left;
+	height: 44px;
+	padding: 0 10px;
+	background: url('../img/nav-bg.png');
+}
+
+.iview-controlNav div.iview-items ul li {
+	float: left;
+	width: 11px;
+	height: 12px;
+	margin: 16px 3px 3px;
+	padding: 0;
+	line-height: 0;
+}
+
+.iview-controlNav a.iview-control {
+	float: left;
+	width: 11px;
+	height: 12px;
+	padding: 0;
+	overflow: hidden;
+	background: url('../img/bullets.png') no-repeat;
+	line-height: 0;
+}
+
+.iview-controlNav a.iview-control.active {
+	background-position: 0 -12px;
+}
+
+.iview-caption {
+	padding: 10px 15px;
+	border-radius: 3px;
+	background: url('../img/caption-bg.png');
+	color: #fff;
+	font-family: Verdana, Tahoma, sans-serif;
+	font-size: 12px;
+	text-shadow: #000 1px 1px 0;
+}
+
+.iview-caption.caption1 {
+	height: 45px;
+	font-size: 36px;
+	font-weight: bold;
+}
+
+.iview-caption.caption2 {
+	background: #00b4ff;
+	font-size: 36px;
+	font-weight: bold;
+	text-shadow: none;
+}
+
+.iview-caption.caption3 {
+	background: #fff;
+	color: #000;
+	font-size: 26px;
+	text-shadow: none;
+}
+
+.iview-caption.caption4 {
+	font-size: 22px;
+	font-weight: bold;
+}
+
+.iview-caption.caption5 {
+	background: #c4302b;
+	box-shadow: rgba(0, 0, 0, 0.7) 10px 10px 15px 0;
+	font-size: 20px;
+	font-weight: bold;
+	text-shadow: none;
+}
+
+.iview-caption.caption6 {
+	font-size: 18px;
+}
+
+.iview-caption.caption7 {
+	border-radius: 0;
+	color: #888;
+	font-size: 11px;
+	text-align: start;
+}
+
+.iview-caption.caption7 .caption-contain {
+	line-height: 200%;
+}
+
+.iview-caption.caption7 h3 {
+	margin: 0 0 20px;
+	color: #fff;
+}
+
+.iview-caption.blackcaption {
+	background: #000;
+	box-shadow: rgba(0, 0, 0, 0.7) 10px 10px 15px 0;
+	text-shadow: none;
+}
+
+.iview-preloader {
+	width: 150px;
+	border: #666 1px solid;
+}
+
+.iview-preloader div {
+	background: #666;
+}
+
+#iview .iview-tooltip {
+	display: none;
+	width: 124px;
+	height: 90px;
+	padding: 10px;
+	background: url('../img/tooltip.png') no-repeat;
+}
+
+#iview .iview-tooltip div.holder {
+	display: block;
+	width: 124px;
+	height: 84px;
+	overflow: hidden;
+	border-radius: 2px;
+}
+
+#iview .iview-tooltip div.holder div.container {
+	display: block;
+	width: 4000px;
+	margin: 0;
+	padding: 0;
+}
+
+#iview .iview-tooltip div.holder div.container div {
+	display: block;
+	float: left;
+	width: 124px;
+	height: 84px;
+	overflow: hidden;
+	text-align: center;
+}
+
+#iview .iview-tooltip div.holder div.container div img {
+	height: 84px;
+	margin: 0 auto;
+}

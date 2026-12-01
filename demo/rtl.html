@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>iView v3 · راست به چپ</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&amp;display=swap">
+	<link rel="stylesheet" href="../dist/iview.css">
+	<link rel="stylesheet" href="assets/demo.css">
+	<link rel="stylesheet" href="assets/skins/skin-1.css">
+	<style>
+		body,
+		#iview .iview-caption {
+			font-family: Vazirmatn, Tahoma, sans-serif;
+		}
+		#iview .iview-caption {
+			line-height: 1.6;
+		}
+		#iview .iview-caption.caption1 {
+			height: auto;
+		}
+		.demo-header ul {
+			margin-inline-start: 0;
+			margin-inline-end: auto;
+		}
+	</style>
+</head>
+<body>
+	<header class="demo-header">
+		<div class="inner">
+			<h1><a href="index.html" dir="ltr">iView<sup>&trade;</sup> v3</a></h1>
+			<nav aria-label="نمونه‌ها">
+				<ul dir="ltr">
+					<li><a href="index.html">Regular</a></li>
+					<li><a href="multiple.html">Multiple</a></li>
+					<li><a href="api.html">API</a></li>
+					<li><a href="responsive.html">Responsive</a></li>
+					<li><a href="banner.html">Banner</a></li>
+					<li><a href="features.html">New in v3</a></li>
+					<li class="active"><a href="rtl.html" aria-current="page">RTL</a></li>
+					<li><a href="jquery.html">jQuery</a></li>
+					<li><a href="https://github.com/iprodev/iview">GitHub</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="demo-intro">
+			<h2>راست به چپ (RTL)</h2>
+			<p>در صفحه‌های راست‌به‌چپ همه‌چیز آینه‌ای می‌شود: دکمه‌ها، ترتیب نقطه‌ها، جای تایمر، موقعیت کپشن‌ها (از لبهٔ راست)، جهت افکت‌ها، کلیدهای جهت‌نما و کشیدن انگشت (#11).</p>
+		</div>
+
+		<div id="iview">
+			<div data-iview-image="assets/photos/photo1.jpg" data-iview-transition="slide-in-right">
+				<div class="iview-caption caption1" data-x="80" data-y="190">آی‌ویو</div>
+				<div class="iview-caption" data-x="80" data-y="275" data-transition="wipeRight">اسلایدر تصویر و محتوا، بدون هیچ وابستگی</div>
+				<div class="iview-caption" data-x="80" data-y="325" data-transition="wipeLeft">با پشتیبانی کامل از زبان‌های راست‌به‌چپ</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo2.jpg" data-iview-transition="left-curtain">
+				<div class="iview-caption caption5" data-x="60" data-y="280" data-transition="wipeDown">موقعیت کپشن‌ها از سمت راست حساب می‌شود</div>
+				<div class="iview-caption caption6" data-x="60" data-y="350" data-transition="wipeUp">پیکان چپ یعنی اسلاید بعدی</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo3.jpg" data-iview-transition="zigzag-top">
+				<div class="iview-caption caption4" data-x="50" data-y="80" data-transition="fade">برخی از امکانات آی‌ویو:</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="140" data-transition="wipeLeft">۳۴ افکت جابه‌جایی</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="185" data-transition="wipeLeft">کپشن‌های متحرک و قابل تنظیم</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="230" data-transition="wipeLeft">پشتیبانی از لمس و کشیدن انگشت</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="275" data-transition="wipeLeft">سازگار با صفحه‌خوان‌ها و صفحه‌کلید</div>
+				<div class="iview-caption blackcaption" data-x="50" data-y="320" data-transition="wipeLeft">بدون نیاز به jQuery</div>
+			</div>
+
+			<div data-iview-image="assets/photos/photo5.jpg" data-iview-transition="strip-left-fade">
+				<div class="iview-caption caption5" data-x="60" data-y="150" data-transition="wipeLeft">منتظر چه هستید؟</div>
+				<div class="iview-caption caption6" data-x="160" data-y="230" data-transition="wipeRight">همین حالا امتحانش کنید!</div>
+			</div>
+		</div>
+	</main>
+
+	<div class="copy" dir="ltr">Made by <a href="https://iprodev.com/">Hemin Chawroka Yekshava</a> · MIT license · &copy; 2012&ndash;2026</div>
+
+	<script src="../dist/iview.min.js"></script>
+	<script>
+		// rtl defaults to 'auto': this page is dir="rtl", so no option is needed.
+		new IView('#iview', {
+			width: 900,
+			height: 500,
+			pauseTime: 7000,
+			controlNav: true,
+			directionNav: false,
+			tooltipY: -15,
+			nextLabel: 'بعدی',
+			previousLabel: 'قبلی',
+			playLabel: 'پخش',
+			pauseLabel: 'توقف',
+			closeLabel: 'بستن',
+			slideLabel: 'اسلاید {n} از {total}',
+			ariaLabel: 'اسلایدر تصاویر'
+		});
+	</script>
+</body>
+</html>
